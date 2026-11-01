@@ -1,0 +1,121 @@
+{
+  "category": "04-rive-interactives",
+  "id": "owl-companion",
+  "title": "Owl Companion",
+  "genre": "Interactive character toy",
+  "pitch": "A small animated owl that follows attention, plays three short reaction games and settles quietly when ignored.",
+  "capabilities": [
+    "Rive state machines and data binding",
+    "Layered character reactions",
+    "Pointer, keyboard and touch interaction"
+  ],
+  "rules": [
+    "Activities: copy a blink pattern, catch a floating firefly and choose the matching expression.",
+    "The application tracks rounds, scores and mood; Rive draws the response. No fabricated AI or microphone dependency.",
+    "Inactivity leads to calm idle, not nagging notifications or resource-heavy endless animation."
+  ],
+  "content": "Three activities with five difficulty steps, a quiet companion mode and two original color palettes.",
+  "state": [
+    "activity and round",
+    "pattern/target state and RNG",
+    "scores and unlocks",
+    "mood and cosmetic settings",
+    "quiet-mode setting"
+  ],
+  "actions": [
+    {
+      "command": "look",
+      "desktop": "Pointer move within app",
+      "phone": "Touch position while dragging",
+      "xr": "Not applicable; plays as a flat browser app."
+    },
+    {
+      "command": "respond",
+      "desktop": "Click / Space / accessible buttons",
+      "phone": "Large activity buttons or target taps",
+      "xr": "Not applicable; plays as a flat browser app."
+    },
+    {
+      "command": "choose-activity",
+      "desktop": "Menu buttons",
+      "phone": "Menu buttons",
+      "xr": "Not applicable; plays as a flat browser app."
+    }
+  ],
+  "rive": {
+    "asset": "owl-companion.riv",
+    "role": "The main character, original expressive rig, activity feedback and idle behavior.",
+    "properties": {
+      "lookX": "number -1..1",
+      "lookY": "number -1..1",
+      "mood": "enum calm/focus/happy",
+      "round": "integer"
+    },
+    "events": [
+      "blink",
+      "catch",
+      "success",
+      "oops"
+    ],
+    "states": [
+      "idle",
+      "listen",
+      "play",
+      "cheer",
+      "rest"
+    ],
+    "artboard": "Main",
+    "stateMachine": "Presentation",
+    "assetStatus": "to_author"
+  },
+  "polish": [
+    "Subtle blink/head turns instead of constant bouncing",
+    "Reduced-motion pose mode",
+    "Sounds unlock on interaction and have a visible mute"
+  ],
+  "tests": [
+    "One target tap scores once.",
+    "Saved patterns reproduce the round.",
+    "Touch and keyboard can complete every activity.",
+    "Idle app stops unnecessary rendering.",
+    "Rive asset errors show an honest unavailable state.",
+    "Closing one owl never cleans up another instance."
+  ],
+  "loop": [
+    "consume validated activity intent",
+    "advance round timers with active-time clock",
+    "commit score/mood/result",
+    "write named Rive view-model values",
+    "advance and draw dirty artboards",
+    "emit audio only from committed app events"
+  ],
+  "save": "Logical activity state and settings; no Rive pointer serialization.",
+  "wave": 1,
+  "specVersion": 1,
+  "status": "planned",
+  "implementation": "not_started",
+  "runtimeTests": "not_run",
+  "engine": "Rive web runtime + application state",
+  "singlePlayer": true,
+  "phoneRequired": true,
+  "mountContract": {
+    "export": "mount",
+    "synchronous": true,
+    "returns": [
+      "element",
+      "dispose"
+    ],
+    "productionEntry": "index.mjs",
+    "suppliedEntry": "index.pseudo.mjs"
+  },
+  "xrRequired": false,
+  "riveRequired": true,
+  "riveAssetIncluded": false,
+  "documentKind": "Logical activity state and settings; no Rive pointer serialization.",
+  "sources": [
+    "S14",
+    "S15",
+    "S16",
+    "S17"
+  ]
+}

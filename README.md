@@ -29,13 +29,13 @@ desktop preview also has browser and account regression coverage.
 
 The desktop registers the preview with the following integration points:
 
-- `owl-companion` to `active-system/scripts/build-public-apps.py` and the
+- `owl-companion` in `active-system/scripts/build-public-apps.py` and the
   app-builder ID list;
 - an application-menu entry and `owl-companion` in launch/open,
   title, layout, and app-loading maps in `active-system/app.js`;
 - `w.owlCompanion?.dirty` in the shared close-warning check; and
-- recognized `appId: "owl-companion"` `.game.json` files from Files to
-  this app in `active-system/desktop-apps.js`.
+- routing recognized `appId: "owl-companion"` `.game.json` files from Files
+  to this app in `active-system/desktop-apps.js`.
 
 Current evidence:
 

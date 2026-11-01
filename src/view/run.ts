@@ -472,9 +472,10 @@ export async function startView(container: HTMLElement, signal: AbortSignal, hos
     }
   }
 
-  async function open(selected?: string): Promise<void> {
+  async function open(selected?: string, initialLoad = false): Promise<void> {
     if (!valid() || busy) return;
     busy = true;
+    let opened = false;
     paused = true;
     refreshControls(true);
     const before = revision, snapshot = encodeSave(session);
@@ -516,9 +517,15 @@ export async function startView(container: HTMLElement, signal: AbortSignal, hos
       updateVisual();
       refreshControls(true);
       announce('Companion loaded and paused. Press Resume to continue.');
+      opened = true;
     } catch (error) {
       announce('Could not open: ' + (error instanceof Error ? error.message : 'unknown error'));
     } finally {
+      if (initialLoad && !opened && valid() && host.w && host.w.launchContext?.path === selected) {
+        delete host.w.launchContext;
+        host.w.title = 'Owl Companion';
+        pathInput.value = '/Owl Companion.game.json';
+      }
       busy = false;
     }
   }
@@ -543,7 +550,8 @@ export async function startView(container: HTMLElement, signal: AbortSignal, hos
 
   if (host.w?.launchContext?.storage === 'mirror' && host.w.launchContext.owner === owner) {
     pathInput.value = host.w.launchContext.path;
-    queueMicrotask(() => void open(host.w!.launchContext!.path));
+    const initialPath = host.w.launchContext.path;
+    queueMicrotask(() => void open(initialPath, true));
   }
 
   return {

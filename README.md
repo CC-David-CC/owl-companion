@@ -59,3 +59,10 @@ phone, physical audio output and authored Rive artwork remain unverified.
 The bundled Rive WASM has its MIT notice in `LICENSE.rive.txt`. It is included
 for the future authored artwork; the current preview uses the local procedural
 owl and does not load an external Rive asset.
+
+A missing or invalid save used to restore a window now clears the failed
+reference and leaves a paused companion. Local desktop and emulated-phone
+account tests cover an invalid save, completing a blink activity, save/sync,
+close/reopen and paused refresh; a phone-sized missing-save test also passed.
+The original invalid file is untouched. Physical touch and authored Rive
+artwork remain unverified.

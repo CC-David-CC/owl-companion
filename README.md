@@ -1,47 +1,57 @@
-# Owl Companion
+# Owl Companion — desktop integration
 
-**Interactive character toy · Rive web runtime + application state · single-player · phone required · flat-screen app**
+Owl Companion is a single-player character toy with deterministic local rules:
+copy a blink pattern, catch a moving firefly and match an expression. The app
+keeps its model, RNG, settings, score and save state per window.
 
-> Planned design, not implemented or browser-tested. `index.pseudo.mjs` is an explanatory entry point, not a playable game.
+The desktop entry is `index.mjs`; `src/mount.ts` returns synchronously and
+schedules the view after the app shell exists. Save and Open use the signed-in
+desktop's `My files` context, with expected-version checks and conflict notices.
+Loading pauses at the saved logical boundary and requires an explicit Resume.
 
-## Experience
+## Current limitation
 
-A small animated owl that follows attention, plays three short reaction games and settles quietly when ignored.
+The standalone handoff does not include `owl-companion.riv`. The app therefore
+shows a clearly labeled procedural owl and keeps the Rive property/triggers
+adapter in `src/rive/` for a later authored asset. This does **not** complete
+the Rive acceptance gate. The real `Main` artboard, `Presentation` state
+machine, properties and triggers still need to be authored, loaded from the app
+bundle and tested.
 
-## What this demonstrates
+## Source
 
-- Rive state machines and data binding
-- Layered character reactions
-- Pointer, keyboard and touch interaction
+Ported from `apps/UNFINISHED-TO INTEGRATE-PARTIAL/game_tree/04-rive-interactives/owl-companion`
+and the corresponding standalone implementation in the games worktree. The
+rules and save codec have focused unit tests in that source workspace. Desktop
+browser/account regression coverage should be added before release.
 
-## Rules and complete loop
+## Parent registration changes
 
-- Activities: copy a blink pattern, catch a floating firefly and choose the matching expression.
-- The application tracks rounds, scores and mood; Rive draws the response. No fabricated AI or microphone dependency.
-- Inactivity leads to calm idle, not nagging notifications or resource-heavy endless animation.
+The isolated app does not modify shared desktop files. Integration requires:
 
-## Bounded polished release
+- add `owl-companion` to `active-system/scripts/build-public-apps.py` and the
+  app-builder ID list;
+- add an application-menu entry and include `owl-companion` in launch/open,
+  title, layout, and app-loading maps in `active-system/app.js`;
+- include `w.owlCompanion?.dirty` in the shared close-warning check; and
+- route recognized `appId: "owl-companion"` `.game.json` files from Files to
+  this app in `active-system/desktop-apps.js`.
 
-Three activities with five difficulty steps, a quiet companion mode and two original color palettes.
+Current evidence:
 
-- Subtle blink/head turns instead of constant bouncing
-- Reduced-motion pose mode
-- Sounds unlock on interaction and have a visible mute
+- TypeScript check passed with TypeScript 7.0.2.
+- `tests/owl-companion-browser.test.mjs` passed at desktop and 412×915 phone
+  viewport sizes.
+- `tests/owl-companion-account.test.mjs` passed real isolated account save,
+  sync, fresh-session restore, phone-sized reopen, and account isolation.
+- Chromium 156 was used. Physical-phone and Rive-artwork gates remain open.
 
-No multiplayer, accounts, server simulation or generic editor is required. Start, rules/help, play/activity, pause, outcome/goal feedback and retry must all be complete. Settings include volume/mute, reduced motion, contrast and game-specific options where meaningful. State changes occur in the game model; animations illustrate them.
-
-## Rive inside this app
-
-The main character, original expressive rig, activity feedback and idle behavior. The requested asset is `owl-companion.riv`; it is **not included**. See [RIVE.md](RIVE.md) for the authoring/integration contract. A placeholder or unrelated animated logo does not satisfy this requirement.
-
-## Save behavior
-
-Logical activity state and settings; no Rive pointer serialization. See [SAVE.md](SAVE.md). Loading starts paused; resume is explicit. Restart and load cancel stale callbacks and any owned AI work.
-
-## Build sequence
-
-Implement the rule loop in [gameplay.pseudo.txt](gameplay.pseudo.txt); bind the exact app lifecycle from [index.pseudo.mjs](index.pseudo.mjs); complete [CONTROLS.md](CONTROLS.md); author/integrate [RIVE.md](RIVE.md); then satisfy [ACCEPTANCE.md](ACCEPTANCE.md). Do not add XR or a 3D engine solely to widen the technology list.
-
-Target wave: **1**. Integrator first reads [AGENTS.md](../../AGENTS.md); do not guess host APIs from symbolic helper names.
-
-Use original/licensed artwork and audio. Keep the scope small enough to polish; expand content only after the release gates pass.
+A save captures its logical state before file checks and warns if the window is
+closed during the save. Later edits remain unsaved. Open and new-activity
+confirmation reject stale results if the companion changes while waiting.
+The app pauses when its desktop window loses focus, is hidden or rolled up, and
+requires Resume; it also pauses on browser blur. Invalid oversized activity
+arrays are rejected, and finished firefly rounds with a small negative final
+timer can reopen. Local desktop and emulated-phone account checks exercise save
+races, stale opens, focus, synchronization and account isolation. Physical
+phone, physical audio output and authored Rive artwork remain unverified.

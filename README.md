@@ -20,7 +20,7 @@ bundle and tested.
 
 ## Source
 
-Ported from `apps/UNFINISHED-TO INTEGRATE-PARTIAL/game_tree/04-rive-interactives/owl-companion`
+Ported from [the original design brief](design/README.md)
 and the corresponding standalone implementation in the games worktree. The
 rules and save codec have focused unit tests in that source workspace. The
 desktop preview also has browser and account regression coverage.
@@ -66,3 +66,7 @@ account tests cover an invalid save, completing a blink activity, save/sync,
 close/reopen and paused refresh; a phone-sized missing-save test also passed.
 The original invalid file is untouched. Physical touch and authored Rive
 artwork remain unverified.
+
+## Design requirements
+
+The original [design brief, controls, save rules, artwork and acceptance plans](design/README.md) are retained as reference. They describe targets; the implementation and qualification status above takes precedence.

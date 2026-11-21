@@ -1,18 +1,55 @@
-.owl-companion{overflow:auto;background:linear-gradient(145deg,#eef3f8,#dce8e4);color:#17283b}
-.owl-shell{display:flex;flex-direction:column;gap:10px;min-height:100%;padding:14px}
-.owl-heading h2{margin:0;font-size:1.4rem}.owl-subtitle{margin:3px 0;max-width:68ch;line-height:1.35}
+.owl-companion{overflow:auto;background:linear-gradient(145deg,#eef3f8,#dce8e4);color:#17283b;box-sizing:border-box}
+.owl-shell{display:flex;flex-direction:column;gap:10px;min-height:100%;padding:14px;box-sizing:border-box}
+.owl-heading h2{margin:0;font-size:1.4rem}.owl-subtitle{margin:3px 0;max-width:68ch;line-height:1.35;font-size:14px}
 .owl-toolbar,.owl-save-row,.owl-save-actions,.owl-interaction{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.owl-toolbar select,.owl-button,.owl-save-row input{min-height:42px}.owl-toolbar select,.owl-button,.owl-save-row input,.owl-settings select{font:inherit}
+.owl-toolbar select,.owl-button,.owl-save-row input{min-height:40px;border-radius:6px}.owl-toolbar select,.owl-button,.owl-save-row input,.owl-settings select{font:inherit}
 .owl-button{padding:7px 12px;border:1px solid #697b8e;border-radius:7px;background:#fff;color:#17283b;cursor:pointer}
 .owl-button:hover{background:#f6fbfa}.owl-button:focus-visible,.owl-save-row input:focus-visible,.owl-toolbar select:focus-visible{outline:3px solid #426dda;outline-offset:2px}
-.owl-top{display:grid;grid-template-columns:minmax(210px,42%) minmax(220px,58%);gap:14px;align-items:center;background:#f7fbfa;border:1px solid #b8c9c7;border-radius:12px;padding:10px}
-.owl-character-wrap{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:250px}
-.owl-character{width:min(100%,360px);height:auto;touch-action:none;border-radius:16px;background:radial-gradient(circle at 50% 38%,#fff8e9 0,#d5e5df 72%)}
-.owl-fallback-label{font-size:11px;color:#596b70;text-align:center}
+.owl-top{display:grid;grid-template-columns:minmax(240px,44%) minmax(240px,56%);gap:16px;align-items:center;background:#f7fbfa;border:1px solid #b8c9c7;border-radius:12px;padding:12px}
+.owl-character-wrap{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px}
+.owl-character{width:100%;max-width:440px;aspect-ratio:1;height:auto;touch-action:none;border-radius:16px;background:radial-gradient(circle at 50% 38%,#fff8e9 0,#d5e5df 72%);box-shadow:0 4px 16px rgba(0,0,0,0.1)}
+.owl-fallback-label{font-size:12px;color:#596b70;text-align:center;margin-top:4px}
 .owl-interaction{flex-direction:column;align-items:stretch}.owl-interaction .owl-button{text-align:left}.owl-prompt{margin:0 0 4px;line-height:1.45}
-.owl-status,.owl-warning{padding:8px 10px;border-radius:7px;background:#e8f2fa;line-height:1.35}.owl-warning{background:#fff1d4;border:1px solid #bd8629;color:#573600}.owl-warning[hidden]{display:none}
-.owl-panel{background:#ffffffc9;border:1px solid #bdccd2;border-radius:8px;padding:8px}.owl-panel summary{cursor:pointer;min-height:30px}.owl-panel p{margin:5px 0;max-width:75ch;line-height:1.4}
-.owl-settings{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.owl-settings summary{flex-basis:100%}.owl-settings label{display:inline-flex;align-items:center;gap:6px}.owl-settings input[type=checkbox]{width:20px;height:20px}.owl-settings select{min-height:36px}
-.owl-save-row input{flex:1 1 240px;padding:6px 8px}.owl-save-actions{margin-top:7px}
-@media(max-width:650px){.owl-shell{padding:8px;gap:7px}.owl-top{grid-template-columns:1fr;gap:8px}.owl-character-wrap{min-height:190px}.owl-character{width:min(100%,270px)}.owl-toolbar select,.owl-button,.owl-save-row input{min-height:44px}.owl-toolbar select{flex:1 1 145px}.owl-button{flex:1 1 120px}}
+.owl-status,.owl-warning{padding:8px 12px;border-radius:7px;background:#e8f2fa;line-height:1.35;font-size:14px}.owl-warning{background:#fff1d4;border:1px solid #bd8629;color:#573600}.owl-warning[hidden]{display:none}
+.owl-panel{background:#ffffffc9;border:1px solid #bdccd2;border-radius:8px;padding:8px 12px}.owl-panel summary{cursor:pointer;min-height:32px;font-weight:600}.owl-panel p{margin:5px 0;max-width:75ch;line-height:1.4}
+.owl-settings{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.owl-settings summary{flex-basis:100%}.owl-settings label{display:inline-flex;align-items:center;gap:6px;font-size:14px}.owl-settings input[type=checkbox]{width:20px;height:20px}.owl-settings select{min-height:36px}
+.owl-save-row input{flex:1 1 240px;padding:6px 8px;border:1px solid #bdccd2;border-radius:4px}.owl-save-actions{margin-top:7px}
+
+/* Tier 1: Phone / Compact Display (< 768px) */
+@media(max-width:767px){
+  .owl-shell{padding:6px;gap:6px}
+  .owl-top{grid-template-columns:1fr;gap:8px}
+  .owl-character-wrap{min-height:200px}
+  .owl-character{max-width:280px}
+  .owl-toolbar select,.owl-button,.owl-save-row input{min-height:44px}
+  .owl-toolbar select{flex:1 1 calc(50% - 6px)}
+  .owl-button{flex:1 1 120px}
+  .owl-save-row{flex-direction:column;align-items:stretch}
+  .owl-save-row input{width:100%}
+}
+
+/* Tier 2: Full 1080p Desktop Display (1024px - 2559px) */
+@media(min-width:1024px) and (max-width:2559px){
+  .owl-shell{max-width:1600px;margin:0 auto;padding:16px;gap:14px}
+  .owl-heading h2{font-size:1.6rem}
+  .owl-character{max-width:480px}
+}
+
+/* Tier 3: Complete 4K UHD Display (>= 2560px) */
+@media(min-width:2560px){
+  .owl-shell{max-width:2400px;margin:0 auto;padding:24px;gap:20px}
+  .owl-heading h2{font-size:2.2rem}
+  .owl-subtitle{font-size:18px}
+  .owl-character{max-width:720px}
+  .owl-top{grid-template-columns:minmax(400px,46%) minmax(400px,54%);gap:28px;padding:20px}
+  .owl-toolbar select,.owl-button,.owl-save-row input{min-height:52px;font-size:18px;padding:8px 18px}
+  .owl-prompt{font-size:20px}
+  .owl-status,.owl-warning{font-size:18px;padding:12px 16px}
+  .owl-panel summary{font-size:20px;min-height:42px}
+  .owl-panel p{font-size:18px}
+  .owl-settings label{font-size:18px}
+  .owl-settings input[type=checkbox]{width:26px;height:26px}
+  .owl-save-row input{font-size:18px;padding:10px 14px}
+}
+
 @media(prefers-reduced-motion:reduce){.owl-character{scroll-behavior:auto}}

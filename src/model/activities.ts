@@ -1,5 +1,5 @@
-import { Rng } from "./rng.js";
-import type { Difficulty, Eye } from "./types.js";
+import { Rng } from "./rng.ts";
+import type { Difficulty, Eye } from "./types.ts";
 
 /** Active time is the only clock; wall-clock stalls never earn or lose points. */
 export const QUIET_AFTER_MS = 60_000;
@@ -26,12 +26,16 @@ export class BlinkPatternActivity {
   inputIndex = 0;
   correctSteps = 0;
   score = 0;
+  private readonly difficulty: Difficulty;
+  private readonly rng: Rng;
 
   constructor(
-    private readonly difficulty: Difficulty,
-    private readonly rng: Rng,
+    difficulty: Difficulty,
+    rng: Rng,
     state?: BlinkState,
   ) {
+    this.difficulty = difficulty;
+    this.rng = rng;
     if (state !== undefined) {
       this.applyState(state);
     } else {
@@ -123,12 +127,16 @@ export class FireflyActivity {
   targets: FireflyTarget[] = [];
   score = 0;
   phase: "playing" | "result" = "playing";
+  private readonly difficulty: Difficulty;
+  private readonly rng: Rng;
 
   constructor(
-    private readonly difficulty: Difficulty,
-    private readonly rng: Rng,
+    difficulty: Difficulty,
+    rng: Rng,
     state?: FireflyState,
   ) {
+    this.difficulty = difficulty;
+    this.rng = rng;
     if (state !== undefined) {
       this.applyState(state);
     } else {
@@ -226,12 +234,16 @@ export class ExpressionMatchActivity {
   options: number[] = [];
   score = 0;
   phase: "playing" | "result" = "playing";
+  private readonly difficulty: Difficulty;
+  private readonly rng: Rng;
 
   constructor(
-    private readonly difficulty: Difficulty,
-    private readonly rng: Rng,
+    difficulty: Difficulty,
+    rng: Rng,
     state?: MatchState,
   ) {
+    this.difficulty = difficulty;
+    this.rng = rng;
     if (state !== undefined) {
       this.applyState(state);
     } else {

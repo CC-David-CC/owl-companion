@@ -6,9 +6,9 @@ import {
   type BlinkState,
   type FireflyState,
   type MatchState,
-} from "./activities.js";
-import { Rng } from "./rng.js";
-import type { ActivityId, Difficulty, Eye, Mood, PaletteId } from "./types.js";
+} from "./activities.ts";
+import { Rng } from "./rng.ts";
+import type { ActivityId, Difficulty, Eye, Mood, PaletteId } from "./types.ts";
 
 export type OwlPhase = "menu" | "playing" | "result" | "quiet";
 

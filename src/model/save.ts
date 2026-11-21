@@ -1,6 +1,6 @@
-import { isDifficulty } from "./types.js";
-import { OwlSession, type OwlSnapshot } from "./owlSession.js";
-import type { BlinkState, FireflyState, MatchState } from "./activities.js";
+import { isDifficulty } from "./types.ts";
+import { OwlSession, type OwlSnapshot } from "./owlSession.ts";
+import type { BlinkState, FireflyState, MatchState } from "./activities.ts";
 
 export const SAVE_FORMAT = "ksu.game.save";
 export const SAVE_SCHEMA_VERSION = 1;
@@ -18,8 +18,10 @@ export interface OwlSaveEnvelope {
 }
 
 export class SaveError extends Error {
-  constructor(readonly reason: string) {
+  readonly reason: string;
+  constructor(reason: string) {
     super(`owl-companion save rejected: ${reason}`);
+    this.reason = reason;
     this.name = "SaveError";
   }
 }

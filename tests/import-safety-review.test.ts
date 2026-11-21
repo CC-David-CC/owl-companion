@@ -1,6 +1,6 @@
-import {describe,expect,it} from 'vitest';
-import {OwlSession} from '../src/model/owlSession.js';
-import {decodeSave as decodeOwl,encodeSave as encodeOwl} from '../src/model/save.js';
+import {describe,expect,it} from './test-shim.ts';
+import {OwlSession} from '../src/model/owlSession.ts';
+import {decodeSave as decodeOwl,encodeSave as encodeOwl} from '../src/model/save.ts';
 
 describe('bounded owl imports',()=>{
  it('accepts an actual completed firefly round with its valid negative timer',()=>{const owl=new OwlSession('test');owl.startActivity('firefly',3);for(let i=0;i<100&&owl.phase==='playing';i++)owl.advance(250);expect(owl.phase).toBe('result');expect(owl.firefly!.snapshot().stepRemainingMs).toBeLessThan(0);expect(()=>decodeOwl(encodeOwl(owl))).not.toThrow()});

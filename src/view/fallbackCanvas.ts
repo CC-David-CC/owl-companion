@@ -31,12 +31,24 @@ export function startFallbackCanvas(container: HTMLElement): FallbackHandle {
   const context = canvas.getContext('2d');
   let last = '';
   let disposed = false;
+  let currentPose: OwlPose = {mood: 'calm', lookX: 0, lookY: 0, palette: 'ember', reducedMotion: true};
 
   function draw(pose: OwlPose): void {
     if (disposed || context === null) return;
-    const key = JSON.stringify(pose);
+    currentPose = pose;
+    const dpr = Math.min(window.devicePixelRatio || 1, 4);
+    const rect = canvas.getBoundingClientRect();
+    const cssSize = Math.max(240, Math.floor(rect.width || canvas.clientWidth || 420));
+    const targetBuffer = Math.round(cssSize * dpr);
+    if (canvas.width !== targetBuffer || canvas.height !== targetBuffer) {
+      canvas.width = targetBuffer;
+      canvas.height = targetBuffer;
+    }
+    const key = JSON.stringify([pose, targetBuffer]);
     if (key === last) return;
     last = key;
+    const scale = cssSize / 420;
+    context.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
     const ember = pose.palette === 'ember';
     const body = ember ? '#6d4b3b' : '#385b49';
     const wing = ember ? '#966b53' : '#527961';
@@ -93,12 +105,20 @@ export function startFallbackCanvas(container: HTMLElement): FallbackHandle {
   }
 
   draw({mood: 'calm', lookX: 0, lookY: 0, palette: 'ember', reducedMotion: true});
+  const resizeObserver = new ResizeObserver(() => {
+    if (!disposed) {
+      last = '';
+      draw(currentPose);
+    }
+  });
+  resizeObserver.observe(canvas);
   return {
     canvas,
     setPose: draw,
     dispose() {
       if (disposed) return;
       disposed = true;
+      resizeObserver.disconnect();
       canvas.remove();
       label.remove();
     },

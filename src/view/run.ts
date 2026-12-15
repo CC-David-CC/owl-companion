@@ -1,3 +1,4 @@
+import {bindGameWorkspace} from './game-workspace.js';
 import {SynthAudio} from '../audio/synth.js';
 import {BlinkPatternActivity, FireflyActivity, ExpressionMatchActivity} from '../model/activities.js';
 import {OwlSession} from '../model/owlSession.js';
@@ -6,13 +7,16 @@ import type {ActivityId, Difficulty, Eye} from '../model/types.js';
 import {startFallbackCanvas} from './fallbackCanvas.js';
 
 interface Host {
+  session?(): unknown;
   signal?: AbortSignal;
   ui?: {
     make?: (tag: string, className?: string) => HTMLElement;
     confirm?(message: string, options?: Record<string, unknown>): Promise<boolean>;
   };
   storage: {
-    signedInSubject(): string;
+    signedInSubject(): string | null;
+    workspaceOwner?(): string | null;
+    workspaceMirrorContext?(): ReturnType<Host['storage']['mirrorFileContext']>;
     mirrorFileContext(): Promise<{
       owner: string;
       valid(): boolean;
@@ -65,7 +69,8 @@ export async function startView(container: HTMLElement, signal: AbortSignal, hos
   };
   const session = new OwlSession(`owl-${Date.now()}`);
   const audio = new SynthAudio();
-  const owner = host.storage.signedInSubject();
+  const gameFiles = bindGameWorkspace(host);
+  const owner = gameFiles.owner;
   if (host.w) host.w.ownerSub = owner;
   const windowState = host.w?.owlCompanion ?? {dirty: false};
   if (host.w) host.w.owlCompanion = windowState;
@@ -83,7 +88,7 @@ export async function startView(container: HTMLElement, signal: AbortSignal, hos
   let animationTime = 0;
   let controlKey = '';
 
-  const valid = () => !disposed && !signal.aborted && container.isConnected && owner === host.storage.signedInSubject();
+  const valid = () => !disposed && !signal.aborted && container.isConnected && gameFiles.valid();
   const mark = () => {
     dirty = true;
     windowState.dirty = true;
@@ -385,7 +390,7 @@ export async function startView(container: HTMLElement, signal: AbortSignal, hos
     try {
       const folder = await host.storage.pickFolder?.({signal});
       if (folder === null || folder === undefined || !valid()) return;
-      const context = await host.storage.mirrorFileContext();
+      const context = await gameFiles.fileContext();
       if (!valid() || !context.valid()) return;
       pathInput.value = context.path((folder === '/' ? '' : folder) + '/' + context.name(pathInput.value.split('/').pop() || 'Owl Companion.game.json'));
     } catch (error) {
@@ -427,7 +432,7 @@ export async function startView(container: HTMLElement, signal: AbortSignal, hos
     const snapshot = encodeSave(session);
     windowState.dirty = true;
     try {
-      const context = await host.storage.mirrorFileContext();
+      const context = await gameFiles.fileContext();
       const path = context.path(requested);
       if (!path.toLowerCase().endsWith('.game.json')) throw new Error('Use a .game.json file name.');
       let expected: string | null = null;
@@ -463,7 +468,7 @@ export async function startView(container: HTMLElement, signal: AbortSignal, hos
       clearDirty();
       if (revision !== capturedRevision || encodeSave(session) !== snapshot) windowState.dirty = dirty = true;
       watch(context, path, result.version);
-      announce(result.status === 'conflict' ? 'Saved on this device with conflicting copies. Resolve them in Files.' : 'Saved to My files; syncing with the server.');
+      announce(result.status === 'conflict' ? 'Saved on this device with conflicting copies. Resolve them in Files.' : gameFiles.temporary ? 'Saved in this tab. Download the file from Files to keep a copy.' : 'Saved to My files; syncing with the server.');
     } catch (error) {
       announce('Could not save: ' + (error instanceof Error ? error.message : 'unknown error'));
     } finally {
@@ -491,7 +496,7 @@ export async function startView(container: HTMLElement, signal: AbortSignal, hos
       }
       const choice = selected || await host.storage.pickFile?.({extensions: ['.json'], signal});
       if (!choice || !valid()) return;
-      const context = await host.storage.mirrorFileContext();
+      const context = await gameFiles.fileContext();
       const path = context.path(choice);
       const file = await context.files.read(path);
       if (file.status === 'conflict') throw new Error('Resolve the conflict in Files first.');

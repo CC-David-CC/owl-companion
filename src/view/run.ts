@@ -506,6 +506,8 @@ export async function startView(container: HTMLElement, signal: AbortSignal, hos
       if (revision !== before || encodeSave(session) !== snapshot) throw new Error('Companion changed while opening; try again.');
       session.applySnapshot(restored.snapshot());
       paused = true;
+      activitySelect.value = session.activityId ?? 'blink';
+      difficulty.value = String(session.difficulty);
       sound.checked = !session.settings.muted;
       motion.checked = session.settings.reducedMotion;
       quiet.checked = session.settings.quietMode;

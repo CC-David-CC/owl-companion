@@ -89,3 +89,11 @@ performance, touch controls and signed-in recovery require separate checks.
 
 Run the storage regression tests with Node 24 using
 `node --test tests/game-workspace.test.mjs`.
+
+## Desktop gameplay and recovery · December 15, 2026
+
+When you open a saved activity, the Activity and Difficulty controls now show the choices in that save. An invalid file leaves the current choices intact.
+
+The desktop preview played two matching rounds at level 3, reopened the first round, checked both selectors and continued from 15 to 30 points. Run `node --test tests/restore-controls.test.mjs` for the control regression tests.
+
+These automated guest checks passed in a private Chromium preview at 1366 × 810 with both an NVIDIA RTX PRO 6000 and SwiftShader software rendering. A separate WebGL probe identified each renderer. The checks cover this workflow and do not measure frame rate or establish phone, XR or signed-in compatibility. Guest saves last only in the current tab. Download a copy from Files before closing it.
